@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meseud Hadis Redi — Computer Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="2210205530.css">
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.5/build/spline-viewer.js"></script>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="shader-background"></div>
+  <div id="aurora-background"><div class="aurora-glow"></div></div>
+  <div class="accent-blob"></div>
+
+  <!-- DARK MODE TOGGLE -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- FLOATING SOCIAL SIDEBAR -->
+  <div class="social-sidebar">
+    <a href="mailto:2210205530@ogrenci.karabuk.edu.tr" class="social-link" title="Email">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+    <a href="https://github.com/" class="social-link" title="GitHub" target="_blank" rel="noopener">
+      <i class="fa-brands fa-github"></i>
+    </a>
+    <div class="social-line"></div>
+  </div>
+
+  <!-- NAVIGATION DOTS -->
+  <div class="nav-dots" id="navDots">
+    <div class="nav-dot" data-section="hero"                data-label="Top"></div>
+    <div class="nav-dot" data-section="interactive-showcase" data-label="3D"></div>
+    <div class="nav-dot" data-section="about"               data-label="About"></div>
+    <div class="nav-dot" data-section="education"  data-label="Education"></div>
+    <div class="nav-dot" data-section="experience" data-label="Experience"></div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="hero-left">
+        <div class="tag fade-up delay-0">Computer Engineering · Karabük University · 2025</div>
+        <h1 class="name fade-up delay-1"><span id="sparkle-name">Meseud<br>Hadis Redi</span></h1>
+        <p class="tagline fade-up delay-2">Building robust software with a passion for clean code and elegant solutions.</p>
+        <div class="contact-row fade-up delay-3">
+          <a href="mailto:2210205530@ogrenci.karabuk.edu.tr" class="contact-chip" id="emailChip" title="Click to copy email">
+            <i class="fa-solid fa-envelope chip-icon"></i> 2210205530@ogrenci.karabuk.edu.tr
+          </a>
+          <span class="contact-chip">
+            <i class="fa-solid fa-location-dot chip-icon"></i> Karabük, Turkey
+          </span>
+          <span class="contact-chip">
+            <i class="fa-solid fa-id-card chip-icon"></i> ID: 2210205530
+          </span>
+        </div>
+      </div>
+      <div class="hero-right fade-up delay-2">
+        <div class="photo-frame">
+          <img src="2210205530.jpg" alt="Meseud Hadis Redi" class="profile-photo">
+          <div class="photo-ring"></div>
+          <div class="available-badge"><span class="available-dot"></span> Available</div>
+        </div>
+        <div class="tech-badges">
+          <span class="tech-badge" title="C++"><i class="devicon-cplusplus-plain colored"></i></span>
+          <span class="tech-badge" title="Python"><i class="devicon-python-plain colored"></i></span>
+          <span class="tech-badge" title="Git"><i class="devicon-git-plain colored"></i></span>
+          <span class="tech-badge" title="HTML / CSS"><i class="devicon-html5-plain colored"></i></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-actions fade-up delay-4">
+      <a href="#" class="btn-primary" download>
+        <i class="fa-solid fa-download"></i> Download CV
+      </a>
+      <a href="mailto:2210205530@ogrenci.karabuk.edu.tr" class="btn-outline">
+        <i class="fa-solid fa-paper-plane"></i> Contact Me
+      </a>
+      <a href="projects.html" class="btn-outline">
+        <i class="fa-solid fa-folder-open"></i> Projects
+      </a>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider fade-up delay-3"></div>
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip fade-up delay-3">
+      <div class="stat-item">
+        <div class="stat-value-row">
+          <span class="stat-number" data-target="3">0</span><span class="stat-suffix">+</span>
+        </div>
+        <span class="stat-label">Years Coding</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value-row">
+          <span class="stat-number" data-target="5">0</span><span class="stat-suffix">+</span>
+        </div>
+        <span class="stat-label">Projects Built</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value-row">
+          <span class="stat-number" data-target="6">0</span><span class="stat-suffix">+</span>
+        </div>
+        <span class="stat-label">Technologies</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value-row">
+          <span class="stat-number" data-target="4">0</span>
+        </div>
+        <span class="stat-label">Languages Spoken</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 3D SHOWCASE -->
+    <section id="interactive-showcase" class="card fade-up delay-4">
+
+      <svg class="showcase-spotlight" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 3787 2842" fill="none" aria-hidden="true">
+        <g filter="url(#showcase-glow)">
+          <ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501"
+            transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)"
+            fill="currentColor" fill-opacity="0.21"/>
+        </g>
+        <defs>
+          <filter id="showcase-glow" x="0.860352" y="0.838989"
+                  width="3785.16" height="2840.26"
+                  filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+            <feGaussianBlur stdDeviation="151" result="effect1_foregroundBlur"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="showcase-inner">
+
+        <div class="showcase-content">
+          <span class="showcase-eyebrow">
+            <i class="fa-solid fa-cube tl-icon"></i>Interactive · 3D · WebGL
+          </span>
+          <h2 class="section-title">Interactive 3D<br>Environments</h2>
+          <p class="body-text">
+            Bring interfaces to life with real-time 3D rendered directly in the browser.
+            No plugins required — drag, spin, and explore the scene.
+          </p>
+        </div>
+
+        <div class="showcase-canvas-wrap">
+          <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"></spline-viewer>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <aside class="left-col">
+
+        <section class="card fade-up delay-4">
+          <h2 class="section-title">Skills</h2>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="devicon-cplusplus-plain colored skill-icon"></i> C++</span>
+                <span class="skill-pct" data-val="85">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="85"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="devicon-python-plain colored skill-icon"></i> Python</span>
+                <span class="skill-pct" data-val="90">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="fa-solid fa-brain skill-icon accent-icon"></i> Problem Solving</span>
+                <span class="skill-pct" data-val="80">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="fa-solid fa-users skill-icon accent-icon"></i> Team Collaboration</span>
+                <span class="skill-pct" data-val="75">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="75"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="devicon-git-plain colored skill-icon"></i> Git & Version Control</span>
+                <span class="skill-pct" data-val="70">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="70"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-label">
+                <span><i class="devicon-html5-plain colored skill-icon"></i> HTML / CSS</span>
+                <span class="skill-pct" data-val="78">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" data-target="78"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card fade-up delay-5">
+          <h2 class="section-title">Languages</h2>
+          <div class="lang-list">
+            <div class="lang-row">
+              <span><i class="fa-solid fa-language lang-icon"></i> Amharic</span>
+              <span class="badge badge-green">Native</span>
+            </div>
+            <div class="lang-row">
+              <span><i class="fa-solid fa-language lang-icon"></i> English</span>
+              <span class="badge badge-blue">Fluent</span>
+            </div>
+            <div class="lang-row">
+              <span><i class="fa-solid fa-language lang-icon"></i> Turkish</span>
+              <span class="badge badge-blue">Fluent</span>
+            </div>
+            <div class="lang-row">
+              <span><i class="fa-solid fa-language lang-icon"></i> Arabic</span>
+              <span class="badge badge-blue">Fluent</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card fade-up delay-5">
+          <h2 class="section-title">Interests</h2>
+          <div class="tag-cloud">
+            <span class="pill"><i class="fa-solid fa-code pill-icon"></i> Algorithm Design</span>
+            <span class="pill"><i class="fa-brands fa-github pill-icon"></i> Open Source</span>
+            <span class="pill"><i class="fa-solid fa-robot pill-icon"></i> Machine Learning</span>
+            <span class="pill"><i class="fa-solid fa-globe pill-icon"></i> Web Dev</span>
+            <span class="pill"><i class="fa-brands fa-linux pill-icon"></i> Linux</span>
+          </div>
+        </section>
+
+        <section class="card fade-up delay-3" id="socials">
+          <h2 class="section-title">Social Profiles</h2>
+          <div class="social-profiles-list">
+            <a href="https://instagram.com/msd.xj" class="social-profile-link" target="_blank" rel="noopener">
+              <i class="fa-brands fa-instagram social-profile-icon"></i>
+              <span class="social-profile-info">
+                <span class="social-profile-name">msd.xj</span>
+                <span class="social-profile-platform">Instagram</span>
+              </span>
+            </a>
+            <a href="https://github.com/2210205530" class="social-profile-link" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github social-profile-icon"></i>
+              <span class="social-profile-info">
+                <span class="social-profile-name">2210205530</span>
+                <span class="social-profile-platform">GitHub</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <main class="right-col">
+
+        <section class="pcard fade-up delay-4" id="about">
+          <span class="pc-eyebrow"><i class="fa-solid fa-circle-user"></i> Profile</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="pc-name">Computer Engineering<br>Student</p>
+          <p class="pc-body">Dedicated to building clean, maintainable software with a passion for problem-solving. Currently pursuing my Bachelor's at Karabük University while exploring full-stack development, systems programming, and machine learning.</p>
+          <div class="pc-footer">
+            <span class="pc-footer-left"><i class="fa-solid fa-location-dot"></i> Karabük, Turkey</span>
+            <span>2022 – Present</span>
+          </div>
+          <span class="pc-deco"><i class="fa-solid fa-user"></i></span>
+        </section>
+
+        <section class="pcard fade-up delay-5" id="education">
+          <span class="pc-eyebrow"><i class="fa-solid fa-graduation-cap"></i> Education</span>
+          <h2 class="section-title">Bachelor's Degree</h2>
+          <p class="pc-name">Computer Engineering</p>
+          <p class="pc-org"><i class="fa-solid fa-building-columns"></i> Karabük University</p>
+          <div class="pc-tags">
+            <span class="pc-tag">Data Structures</span>
+            <span class="pc-tag">Algorithms</span>
+            <span class="pc-tag">Operating Systems</span>
+            <span class="pc-tag">Networks</span>
+            <span class="pc-tag">Workshops</span>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-footer-left"><i class="fa-solid fa-building-columns"></i> Karabük, Turkey</span>
+            <span id="edu-date">2022 – Present</span>
+          </div>
+          <span class="pc-deco"><i class="fa-solid fa-graduation-cap"></i></span>
+        </section>
+
+        <section class="pcard fade-up delay-5" id="experience">
+          <span class="pc-eyebrow"><i class="fa-solid fa-briefcase"></i> Experience</span>
+          <h2 class="section-title">Work History</h2>
+          <p class="pc-name">Software Development<br>Intern</p>
+          <p class="pc-org"><i class="fa-solid fa-building"></i> Tech Solutions</p>
+          <div class="pc-tags">
+            <span class="pc-tag">Python</span>
+            <span class="pc-tag">Testing</span>
+            <span class="pc-tag">Automation</span>
+            <span class="pc-tag">Agile</span>
+            <span class="pc-tag">Debugging</span>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-footer-left"><i class="fa-solid fa-building"></i> Tech Solutions</span>
+            <span>June 2023 – Present · <span class="duration"></span></span>
+          </div>
+          <span class="pc-deco"><i class="fa-solid fa-briefcase"></i></span>
+        </section>
+
+
+      </main>
+    </div>
+
+    <footer class="site-footer fade-up delay-6">
+      <span><i class="fa-solid fa-code footer-icon"></i> Meseud Hadis Redi · 2210205530 · Karabük University</span>
+      <span id="footer-year"></span>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
