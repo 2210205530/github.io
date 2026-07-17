@@ -105,14 +105,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("footer-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // --- Contact chip mailto hover colour fix ---
-  document.querySelectorAll("a.contact-chip").forEach((chip) => {
-    chip.addEventListener("mouseenter", () => {
-      const dot = chip.querySelector(".chip-dot");
-      if (dot) dot.style.background = "var(--accent)";
-    });
-  });
-
   // --- Dark mode toggle ---
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
@@ -135,10 +127,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // --- Scroll to top ---
+  // --- Scroll to top + scroll progress bar (single listener) ---
   const scrollTopBtn = document.getElementById("scrollTop");
+  const progressBar = document.getElementById("progressBar");
   window.addEventListener("scroll", () => {
     scrollTopBtn.classList.toggle("visible", window.scrollY > 300);
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = (window.scrollY / docHeight * 100) + "%";
+    }
   });
   scrollTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -167,16 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   const statsStrip = document.querySelector(".stats-strip");
   if (statsStrip) statObserver.observe(statsStrip);
-
-  // --- Scroll progress bar ---
-  const progressBar = document.getElementById("progressBar");
-  window.addEventListener("scroll", () => {
-    const scrolled = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar && docHeight > 0) {
-      progressBar.style.width = (scrolled / docHeight * 100) + "%";
-    }
-  });
 
   // --- Typewriter effect on tagline ---
   const taglineEl = document.querySelector(".tagline");
@@ -217,16 +204,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Download CV triggers print ---
-  const downloadBtn = document.querySelector(".btn-primary[download]");
+  const downloadBtn = document.getElementById("downloadCv");
   if (downloadBtn) {
-    downloadBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.print();
-    });
+    downloadBtn.addEventListener("click", () => window.print());
   }
 
   // --- Navigation dots active state ---
-  const navSectionIds = ["hero", "interactive-showcase", "about", "education", "experience", "projects"];
+  const navSectionIds = ["hero", "interactive-showcase", "about", "education", "experience"];
   const dotObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -303,13 +287,25 @@ document.addEventListener("DOMContentLoaded", () => {
       const s = gl.createShader(type);
       gl.shaderSource(s, src);
       gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error('Shader compile failed:', gl.getShaderInfoLog(s));
+        return null;
+      }
       return s;
     }
 
+    const vs = makeShader(gl.VERTEX_SHADER, vsSource);
+    const fs = makeShader(gl.FRAGMENT_SHADER, fsSource);
+    if (!vs || !fs) return;
+
     const prog = gl.createProgram();
-    gl.attachShader(prog, makeShader(gl.VERTEX_SHADER,   vsSource));
-    gl.attachShader(prog, makeShader(gl.FRAGMENT_SHADER, fsSource));
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
     gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error('Shader program link failed:', gl.getProgramInfoLog(prog));
+      return;
+    }
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();
